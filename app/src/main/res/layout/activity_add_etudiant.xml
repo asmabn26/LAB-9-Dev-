@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Interface graphique pour l'ajout d'un étudiant.
+    Ce layout utilise un ScrollView pour s'adapter à toutes les tailles d'écran.
+    Les composants sont stylisés avec des bordures arrondies et des couleurs thématiques.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F9F3F3">
+
+    <!-- En-tête de l'application (Toolbar personnalisée) -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="#8B1A1A"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ajouter un étudiant"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_centerInParent="true" />
+    </RelativeLayout>
+
+    <!-- Zone de défilement pour le formulaire -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <!-- Section : Informations Personnelles -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="IDENTITÉ"
+                android:textColor="#8B1A1A"
+                android:textSize="14sp"
+                android:letterSpacing="0.1"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Saisie du Nom -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:background="@drawable/input_background"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="16dp"
+                android:layout_marginBottom="24dp">
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@android:drawable/ic_menu_myplaces"
+                    app:tint="#4A3477"
+                    android:contentDescription="Icône nom"
+                    android:layout_marginEnd="16dp" />
+
+                <EditText
+                    android:id="@+id/nom"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:hint="Nom de famille"
+                    android:textColorHint="#B07070"
+                    android:textColor="#1A0A0A"
+                    android:background="@null"
+                    android:textSize="18sp" />
+            </LinearLayout>
+
+            <!-- Saisie du Prénom -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:background="@drawable/input_background"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="16dp"
+                android:layout_marginBottom="32dp">
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@android:drawable/ic_menu_edit"
+                    app:tint="#E67E22"
+                    android:contentDescription="Icône prénom"
+                    android:layout_marginEnd="16dp" />
+
+                <EditText
+                    android:id="@+id/prenom"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:hint="Prénom"
+                    android:textColorHint="#B07070"
+                    android:textColor="#1A0A0A"
+                    android:background="@null"
+                    android:textSize="18sp" />
+            </LinearLayout>
+
+            <!-- Section : Localisation -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="VILLE DE RÉSIDENCE"
+                android:textColor="#8B1A1A"
+                android:textSize="14sp"
+                android:letterSpacing="0.1"
+                android:textStyle="bold"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Liste déroulante des villes -->
+            <Spinner
+                android:id="@+id/ville"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:background="@drawable/input_background"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:layout_marginBottom="32dp" />
+
+            <!-- Section : Informations de Genre -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="GENRE"
+                android:textColor="#8B1A1A"
+                android:textSize="14sp"
+                android:letterSpacing="0.1"
+                android:textStyle="bold"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Sélection unique du sexe -->
+            <RadioGroup
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="40dp">
+
+                <RadioButton
+                    android:id="@+id/m"
+                    android:layout_width="0dp"
+                    android:layout_height="72dp"
+                    android:layout_weight="1"
+                    android:text="Homme"
+                    android:textColor="#1A0A0A"
+                    android:textSize="16sp"
+                    android:background="@drawable/radio_selector"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:layout_marginEnd="12dp"
+                    android:checked="true" />
+
+                <RadioButton
+                    android:id="@+id/f"
+                    android:layout_width="0dp"
+                    android:layout_height="72dp"
+                    android:layout_weight="1"
+                    android:text="Femme"
+                    android:textColor="#1A0A0A"
+                    android:textSize="16sp"
+                    android:background="@drawable/radio_selector"
+                    android:button="@null"
+                    android:gravity="center" />
+            </RadioGroup>
+
+            <!-- Espaceur dynamique pour maintenir le bouton en bas -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <!-- Bouton de validation et envoi -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/add"
+                android:layout_width="match_parent"
+                android:layout_height="72dp"
+                android:text="+  Ajouter l'étudiant"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:background="@drawable/btn_red_gradient"
+                android:textAllCaps="false"
+                android:stateListAnimator="@null"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="16dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>
